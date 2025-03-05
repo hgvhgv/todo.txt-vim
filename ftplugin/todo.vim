@@ -46,6 +46,10 @@ if !exists("g:Todo_txt_do_not_map") || ! g:Todo_txt_do_not_map
     noremap  <script> <silent> <buffer> <localleader>sp :call todo#HierarchicalSort('+', '',1)<CR>
     noremap  <script> <silent> <buffer> <localleader>spc :call todo#HierarchicalSort('+', '@',1)<CR>
 
+" Sort todo by priority {{{3
+    noremap  <script> <silent> <buffer> <localleader>sr :call todo#HierarchicalSort('(', '',0)<CR>
+    noremap  <script> <silent> <buffer> <localleader>src :call todo#HierarchicalSort('(', '@',0)<CR>
+
 " Sort tasks {{{3
     nnoremap <script> <silent> <buffer> <localleader>s :call todo#Sort("")<CR>
     nnoremap <script> <silent> <buffer> <localleader>s@ :call todo#Sort("@")<CR>
