@@ -755,19 +755,17 @@ endfunction "}}}
 function! TodoKeywordComplete(base)
     " Search for matches
     let res = []
-    if getbufvar(bufnr, '&filetype') == 'todo'
-        for bufnr in range(1,bufnr('$'))
-            let lines=getbufline(bufnr,1,"$")
-            for line in lines
-                if line =~ a:base
-                    " init temporary item
-                    let item={}
-                    let item.word=substitute(line,'.*\('.a:base.'\S*\).*','\1',"")
-                    call add(res,item)
-                endif
-            endfor
+    for bufnr in range(1,bufnr('$'))
+        let lines=getbufline(bufnr,1,"$")
+        for line in lines
+            if line =~ a:base
+                " init temporary item
+                let item={}
+                let item.word=substitute(line,'.*\('.a:base.'\S*\).*','\1',"")
+                call add(res,item)
+            endif
         endfor
-    endif
+    endfor
     return res
 endfunction
 
@@ -811,23 +809,21 @@ fun! todo#Complete(findstart, base)
         let opp=a:base=~'+'?'@':'+'
         " Search for matchs
         let res = []
-        if getbufvar(bufnr, '&filetype') == 'todo'
-            for bufnr in range(1,bufnr('$'))
-                let lines=getbufline(bufnr,1,"$")
-                for line in lines
-                    if line =~ " ".a:base
-                        " init temporary item
-                        let item={}
-                        let item.word=substitute(line,'.*\('.a:base.'\S*\).*','\1',"")
-                        let item.buffers=bufname(bufnr)
-                        if line =~ '.*\s\('.opp.'\S\S*\).*'
-                            let item.related=substitute(line,'.*\s\('.opp.'\S\S*\).*','\1',"")
-                        endif
-                        call add(res,item)
+        for bufnr in range(1,bufnr('$'))
+            let lines=getbufline(bufnr,1,"$")
+            for line in lines
+                if line =~ " ".a:base
+                    " init temporary item
+                    let item={}
+                    let item.word=substitute(line,'.*\('.a:base.'\S*\).*','\1',"")
+                    let item.buffers=bufname(bufnr)
+                    if line =~ '.*\s\('.opp.'\S\S*\).*'
+                        let item.related=substitute(line,'.*\s\('.opp.'\S\S*\).*','\1',"")
                     endif
-                endfor
+                    call add(res,item)
+                endif
             endfor
-        endif
+        endfor
         call sort(res)
         " Here all results are sorted in res, but we need to merge them
         let ret=[]
