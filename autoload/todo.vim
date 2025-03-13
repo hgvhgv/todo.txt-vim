@@ -147,9 +147,9 @@ function! todo#RemoveCompleted()
         let l:currentfile=expand('%:t')
 
         if l:currentfile =~ '[Tt]oday.txt'
-            let l:done=substitute(substitute(l:currentfile,'today','done.today',''),'Today','Done.Today','')
+            let l:done=substitute(substitute(l:currentfile,'today','done-today',''),'Today','Done-Today','')
         else
-            let l:done=substitute(substitute(l:currentfile,'todo','todo.done',''),'Todo','Todo.Done','')
+            let l:done=substitute(substitute(l:currentfile,'todo','done',''),'Todo','Done','')
         endif
     endif
     let l:done_file = l:target_dir.'/'.l:done
